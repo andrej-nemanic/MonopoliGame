@@ -1,0 +1,237 @@
+
+gameplay.png
+size: 2048, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+100evrov
+  rotate: false
+  xy: 2, 5
+  size: 300, 167
+  orig: 300, 167
+  offset: 0, 0
+  index: -1
+10evrov
+  rotate: false
+  xy: 404, 539
+  size: 300, 159
+  orig: 300, 159
+  offset: 0, 0
+  index: -1
+1euro
+  rotate: false
+  xy: 877, 107
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+20evrov
+  rotate: false
+  xy: 706, 539
+  size: 300, 158
+  orig: 300, 158
+  offset: 0, 0
+  index: -1
+2evra
+  rotate: false
+  xy: 877, 237
+  size: 128, 131
+  orig: 128, 131
+  offset: 0, 0
+  index: -1
+50evrov
+  rotate: false
+  xy: 1008, 539
+  size: 300, 158
+  orig: 300, 158
+  offset: 0, 0
+  index: -1
+5evrov
+  rotate: false
+  xy: 1612, 368
+  size: 128, 127
+  orig: 128, 127
+  offset: 0, 0
+  index: -1
+bank
+  rotate: false
+  xy: 1612, 497
+  size: 200, 200
+  orig: 200, 200
+  offset: 0, 0
+  index: -1
+bus
+  rotate: false
+  xy: 1007, 107
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+card_blue
+  rotate: false
+  xy: 706, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_brown
+  rotate: false
+  xy: 909, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_cyan
+  rotate: false
+  xy: 1112, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_green
+  rotate: false
+  xy: 1315, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_purple
+  rotate: false
+  xy: 1518, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_red
+  rotate: false
+  xy: 1721, 699
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+card_yellow
+  rotate: false
+  xy: 304, 236
+  size: 201, 301
+  orig: 201, 301
+  offset: 0, 0
+  index: -1
+cat1
+  rotate: false
+  xy: 1742, 379
+  size: 128, 89
+  orig: 128, 89
+  offset: 0, 0
+  index: -1
+cat2
+  rotate: false
+  xy: 1814, 470
+  size: 128, 227
+  orig: 128, 227
+  offset: 0, 0
+  index: -1
+dice
+  rotate: false
+  xy: 709, 370
+  size: 167, 167
+  orig: 167, 167
+  offset: 0, 0
+  index: 5
+dice
+  rotate: false
+  xy: 878, 370
+  size: 166, 167
+  orig: 166, 167
+  offset: 0, 0
+  index: 2
+dice
+  rotate: false
+  xy: 1046, 371
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: 3
+dice
+  rotate: false
+  xy: 507, 170
+  size: 166, 165
+  orig: 166, 165
+  offset: 0, 0
+  index: 1
+dice
+  rotate: false
+  xy: 506, 2
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: 4
+dice
+  rotate: false
+  xy: 709, 202
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: 6
+fox
+  rotate: false
+  xy: 1137, 239
+  size: 128, 130
+  orig: 128, 130
+  offset: 0, 0
+  index: -1
+freeParking
+  rotate: false
+  xy: 1137, 109
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+getOutOfJailIcon
+  rotate: false
+  xy: 1310, 496
+  size: 300, 201
+  orig: 300, 201
+  offset: 0, 0
+  index: -1
+greenHouse
+  rotate: false
+  xy: 1007, 237
+  size: 128, 131
+  orig: 128, 131
+  offset: 0, 0
+  index: -1
+jail
+  rotate: false
+  xy: 404, 700
+  size: 300, 300
+  orig: 300, 300
+  offset: 0, 0
+  index: -1
+opportunity
+  rotate: false
+  xy: 304, 34
+  size: 200, 200
+  orig: 200, 200
+  offset: 0, 0
+  index: -1
+police
+  rotate: false
+  xy: 2, 600
+  size: 400, 400
+  orig: 400, 400
+  offset: 0, 0
+  index: -1
+redHotel
+  rotate: false
+  xy: 507, 337
+  size: 200, 200
+  orig: 200, 200
+  offset: 0, 0
+  index: -1
+train
+  rotate: false
+  xy: 2, 174
+  size: 300, 424
+  orig: 300, 424
+  offset: 0, 0
+  index: -1
