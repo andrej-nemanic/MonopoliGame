@@ -6,7 +6,7 @@ public class AssetPaths {
     public static final String UI_FONT = "font/font.fnt";
 
     // UI Skin
-    public static final String UI_SKIN = "ui/uiskin.json";
+    public static final String UI_SKIN = "ui/skin/cloud-form-ui.json";
 
     // TextureAtlas
     public static final String GAMEPLAY = "gameplay/gameplay.atlas";
