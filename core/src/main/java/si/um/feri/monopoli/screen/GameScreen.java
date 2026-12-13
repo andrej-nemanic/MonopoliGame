@@ -134,19 +134,21 @@ public class GameScreen extends ScreenAdapter {
         Label titleLabel = new Label("MONOPOLI BOARD", skin, "title");
         titleLabel.setColor(GOLD_COLOR);
 
-        // Sample Monopoly street cards strip
+        // Sample Monopoly street cards strip (all 7 street color groups)
         Table cardsRow = new Table();
         String[] sampleCards = {
                 RegionNames.CARD_BROWN,
                 RegionNames.CARD_CYAN,
+                RegionNames.CARD_PURPLE,
                 RegionNames.CARD_RED,
+                RegionNames.CARD_YELLOW,
                 RegionNames.CARD_GREEN,
                 RegionNames.CARD_BLUE
         };
         for (int i = 0; i < sampleCards.length; i++) {
             Image card = new Image(gameplayAtlas.findRegion(sampleCards[i]));
             card.setScaling(Scaling.fit);
-            cardsRow.add(card).size(66f, 98f).pad(0f, 6f, 0f, 6f);
+            cardsRow.add(card).size(62f, 92f).pad(0f, 5f, 0f, 5f);
         }
 
         // Dice roller preview
