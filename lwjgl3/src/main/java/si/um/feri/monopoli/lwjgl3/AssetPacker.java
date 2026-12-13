@@ -15,6 +15,7 @@ public class AssetPacker {
         settings.debug = DRAW_DEBUG_OUTLINE;
         settings.maxWidth = 2048;
         settings.maxHeight = 2048;
+        settings.useIndexes = false;
 
         // Zapakira igralne slike v assets/gameplay/gameplay.atlas
         TexturePacker.process(

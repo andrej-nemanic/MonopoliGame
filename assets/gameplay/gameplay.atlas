@@ -130,48 +130,48 @@ cat2
   orig: 128, 227
   offset: 0, 0
   index: -1
-dice
-  rotate: false
-  xy: 709, 370
-  size: 167, 167
-  orig: 167, 167
-  offset: 0, 0
-  index: 5
-dice
-  rotate: false
-  xy: 878, 370
-  size: 166, 167
-  orig: 166, 167
-  offset: 0, 0
-  index: 2
-dice
-  rotate: false
-  xy: 1046, 371
-  size: 166, 166
-  orig: 166, 166
-  offset: 0, 0
-  index: 3
-dice
+dice_1
   rotate: false
   xy: 507, 170
   size: 166, 165
   orig: 166, 165
   offset: 0, 0
-  index: 1
-dice
+  index: -1
+dice_2
+  rotate: false
+  xy: 878, 370
+  size: 166, 167
+  orig: 166, 167
+  offset: 0, 0
+  index: -1
+dice_3
+  rotate: false
+  xy: 1046, 371
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: -1
+dice_4
   rotate: false
   xy: 506, 2
   size: 166, 166
   orig: 166, 166
   offset: 0, 0
-  index: 4
-dice
+  index: -1
+dice_5
+  rotate: false
+  xy: 709, 370
+  size: 167, 167
+  orig: 167, 167
+  offset: 0, 0
+  index: -1
+dice_6
   rotate: false
   xy: 709, 202
   size: 166, 166
   orig: 166, 166
   offset: 0, 0
-  index: 6
+  index: -1
 fox
   rotate: false
   xy: 1137, 239
