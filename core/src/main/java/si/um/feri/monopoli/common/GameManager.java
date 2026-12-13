@@ -38,9 +38,21 @@ public class GameManager {
             soundVolume = prefs.getFloat(KEY_SOUND_VOLUME, 0.7f);
             musicVolume = prefs.getFloat(KEY_MUSIC_VOLUME, 0.35f);
             playerCount = prefs.getInteger(KEY_PLAYER_COUNT, 2);
-            selectedToken = prefs.getString(KEY_SELECTED_TOKEN, RegionNames.TOKEN_FOX);
+            if (playerCount < 2 || playerCount > 3) {
+                playerCount = 2;
+            }
+            selectedToken = sanitizeToken(prefs.getString(KEY_SELECTED_TOKEN, RegionNames.TOKEN_FOX));
             initialized = true;
         }
+    }
+
+    private String sanitizeToken(String token) {
+        if (RegionNames.TOKEN_FOX.equals(token)
+                || RegionNames.TOKEN_CAT_1.equals(token)
+                || RegionNames.TOKEN_CAT_2.equals(token)) {
+            return token;
+        }
+        return RegionNames.TOKEN_FOX;
     }
 
     public boolean isSoundEnabled() {

@@ -11,11 +11,13 @@ public class RegionNames {
     public static final String DICE_6 = "dice_6";
 
     // Igralne figurice
-    public static final String TOKEN_BUS = "bus";
     public static final String TOKEN_CAT_1 = "cat1";
     public static final String TOKEN_CAT_2 = "cat2";
     public static final String TOKEN_FOX = "fox";
-    public static final String TOKEN_TRAIN = "train";
+
+    // Postaje (polja na plosci, npr. Slovenske zeleznice, avtobusna postaja)
+    public static final String STATION_BUS = "bus";
+    public static final String STATION_TRAIN = "train";
 
     // Kartice ulic
     public static final String CARD_BLUE = "card_blue";

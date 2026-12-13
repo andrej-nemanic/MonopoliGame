@@ -165,14 +165,11 @@ public class SettingsScreen extends ScreenAdapter {
 
         final CheckBox players2 = new CheckBox(" 2", skin, "radio");
         final CheckBox players3 = new CheckBox(" 3", skin, "radio");
-        final CheckBox players4 = new CheckBox(" 4", skin, "radio");
 
-        ButtonGroup<CheckBox> playersGroup = new ButtonGroup<>(players2, players3, players4);
+        ButtonGroup<CheckBox> playersGroup = new ButtonGroup<>(players2, players3);
         int savedPlayers = GameManager.INSTANCE.getPlayerCount();
         if (savedPlayers == 3) {
             players3.setChecked(true);
-        } else if (savedPlayers == 4) {
-            players4.setChecked(true);
         } else {
             players2.setChecked(true);
         }
@@ -185,20 +182,16 @@ public class SettingsScreen extends ScreenAdapter {
                     GameManager.INSTANCE.setPlayerCount(2);
                 } else if (checked == players3) {
                     GameManager.INSTANCE.setPlayerCount(3);
-                } else if (checked == players4) {
-                    GameManager.INSTANCE.setPlayerCount(4);
                 }
                 game.playClickSound();
             }
         };
         players2.addListener(playersListener);
         players3.addListener(playersListener);
-        players4.addListener(playersListener);
 
         Table playersRow = new Table();
         playersRow.add(players2).padRight(28f);
-        playersRow.add(players3).padRight(28f);
-        playersRow.add(players4);
+        playersRow.add(players3);
 
         // --- Preferred Token ---
         Label tokenLabel = new Label("Your Token:", skin, "button");
@@ -206,11 +199,10 @@ public class SettingsScreen extends ScreenAdapter {
 
         final String[] tokenRegions = {
                 RegionNames.TOKEN_FOX,
-                RegionNames.TOKEN_BUS,
-                RegionNames.TOKEN_TRAIN,
-                RegionNames.TOKEN_CAT_1
+                RegionNames.TOKEN_CAT_1,
+                RegionNames.TOKEN_CAT_2
         };
-        final String[] tokenNames = { " Fox", " Bus", " Train", " Cat" };
+        final String[] tokenNames = { " Fox", " Nyan Cat", " Panther" };
         final CheckBox[] tokenChecks = new CheckBox[tokenRegions.length];
         Table tokensRow = new Table();
 

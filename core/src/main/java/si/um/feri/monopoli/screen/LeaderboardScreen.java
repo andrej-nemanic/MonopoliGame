@@ -50,13 +50,13 @@ public class LeaderboardScreen extends ScreenAdapter {
     private static final LeaderboardEntry[] HARDCODED_ENTRIES = {
             new LeaderboardEntry("Luka Novak", 18450, 14, RegionNames.TOKEN_FOX),
             new LeaderboardEntry("Ana Kovac", 15900, 12, RegionNames.TOKEN_CAT_1),
-            new LeaderboardEntry("Marko Horvat", 13750, 11, RegionNames.TOKEN_TRAIN),
-            new LeaderboardEntry("Nina Zupan", 11600, 9, RegionNames.TOKEN_BUS),
-            new LeaderboardEntry("Jan Vidmar", 9850, 8, RegionNames.TOKEN_FOX),
+            new LeaderboardEntry("Marko Horvat", 13750, 11, RegionNames.TOKEN_CAT_2),
+            new LeaderboardEntry("Nina Zupan", 11600, 9, RegionNames.TOKEN_FOX),
+            new LeaderboardEntry("Jan Vidmar", 9850, 8, RegionNames.TOKEN_CAT_1),
             new LeaderboardEntry("Maja Kralj", 8400, 7, RegionNames.TOKEN_CAT_2),
-            new LeaderboardEntry("Tilen Kos", 7150, 6, RegionNames.TOKEN_TRAIN),
-            new LeaderboardEntry("Sara Mlakar", 5900, 5, RegionNames.TOKEN_BUS),
-            new LeaderboardEntry("Rok Bizjak", 4650, 4, RegionNames.TOKEN_CAT_1),
+            new LeaderboardEntry("Tilen Kos", 7150, 6, RegionNames.TOKEN_FOX),
+            new LeaderboardEntry("Sara Mlakar", 5900, 5, RegionNames.TOKEN_CAT_1),
+            new LeaderboardEntry("Rok Bizjak", 4650, 4, RegionNames.TOKEN_CAT_2),
             new LeaderboardEntry("Eva Kranjc", 3400, 3, RegionNames.TOKEN_FOX)
     };
 
