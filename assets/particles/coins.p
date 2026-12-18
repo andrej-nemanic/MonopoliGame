@@ -125,5 +125,5 @@ behind: false
 premultipliedAlpha: false
 spriteMode: single
 - Image Paths -
-star.png
+coin.png
 

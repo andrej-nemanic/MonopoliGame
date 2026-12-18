@@ -189,8 +189,19 @@ public class SettingsScreen extends ScreenAdapter {
         players3.addListener(playersListener);
 
         Table playersRow = new Table();
-        playersRow.add(players2).padRight(28f);
-        playersRow.add(players3);
+        playersRow.add(players2).padRight(24f);
+        playersRow.add(players3).padRight(28f);
+
+        final CheckBox aiCheckBox = new CheckBox(" AI Opponents", skin);
+        aiCheckBox.setChecked(GameManager.INSTANCE.isAiOpponents());
+        aiCheckBox.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                GameManager.INSTANCE.setAiOpponents(aiCheckBox.isChecked());
+                game.playClickSound();
+            }
+        });
+        playersRow.add(aiCheckBox);
 
         // --- Game Setting 2: Starting Cash ---
         Label cashLabel = new Label("Starting Cash:", skin, "button");

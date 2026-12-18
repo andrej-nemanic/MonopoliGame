@@ -131,6 +131,12 @@
 		"netWorth": 3200,
 		"propertiesOwned": 2,
 		"tokenRegion": "fox"
+	},
+	{
+		"playerName": "Player (Nyan Cat)",
+		"netWorth": 2250,
+		"propertiesOwned": 5,
+		"tokenRegion": "cat1"
 	}
 ]
 }

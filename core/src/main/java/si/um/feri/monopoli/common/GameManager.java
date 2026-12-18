@@ -21,6 +21,7 @@ public class GameManager {
     private static final String KEY_PLAYER_COUNT = "playerCount";
     private static final String KEY_SELECTED_TOKEN = "selectedToken";
     private static final String KEY_STARTING_CASH = "startingCash";
+    private static final String KEY_AI_OPPONENTS = "aiOpponents";
 
     private static final String LEADERBOARD_FILE = "leaderboard.json";
 
@@ -34,6 +35,7 @@ public class GameManager {
     private int playerCount = 2;
     private String selectedToken = RegionNames.TOKEN_FOX;
     private int startingCash = 1500;
+    private boolean aiOpponents = true;
 
     private LeaderboardData leaderboardData;
     private boolean initialized = false;
@@ -54,6 +56,7 @@ public class GameManager {
             }
             selectedToken = sanitizeToken(prefs.getString(KEY_SELECTED_TOKEN, RegionNames.TOKEN_FOX));
             startingCash = sanitizeStartingCash(prefs.getInteger(KEY_STARTING_CASH, 1500));
+            aiOpponents = prefs.getBoolean(KEY_AI_OPPONENTS, true);
 
             json = new Json();
             json.setOutputType(JsonWriter.OutputType.json);
@@ -177,6 +180,20 @@ public class GameManager {
         this.startingCash = sanitizeStartingCash(startingCash);
         if (prefs != null) {
             prefs.putInteger(KEY_STARTING_CASH, this.startingCash);
+            prefs.flush();
+        }
+    }
+
+    public boolean isAiOpponents() {
+        ensureInitialized();
+        return aiOpponents;
+    }
+
+    public void setAiOpponents(boolean aiOpponents) {
+        ensureInitialized();
+        this.aiOpponents = aiOpponents;
+        if (prefs != null) {
+            prefs.putBoolean(KEY_AI_OPPONENTS, aiOpponents);
             prefs.flush();
         }
     }
