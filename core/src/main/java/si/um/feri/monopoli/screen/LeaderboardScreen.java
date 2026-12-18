@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -25,6 +26,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import si.um.feri.monopoli.MonopoliGame;
 import si.um.feri.monopoli.assets.AssetDescriptors;
 import si.um.feri.monopoli.assets.RegionNames;
+import si.um.feri.monopoli.common.GameManager;
+import si.um.feri.monopoli.common.LeaderboardEntry;
 import si.um.feri.monopoli.config.GameConfig;
 
 public class LeaderboardScreen extends ScreenAdapter {
@@ -39,6 +42,7 @@ public class LeaderboardScreen extends ScreenAdapter {
     private static final Color BRONZE_COLOR = new Color(0.86f, 0.58f, 0.36f, 1f);
     private static final Color TEXT_LIGHT = new Color(0.93f, 0.98f, 0.94f, 1f);
     private static final Color HEADER_TEXT_COLOR = new Color(0.56f, 0.90f, 0.65f, 1f);
+    private static final Color SUBTITLE_COLOR = new Color(0.75f, 0.92f, 0.80f, 0.9f);
 
     // Column widths shared between header and rows for crisp alignment
     private static final float COL_RANK_W = 68f;
@@ -46,19 +50,6 @@ public class LeaderboardScreen extends ScreenAdapter {
     private static final float COL_PLAYER_W = 240f;
     private static final float COL_PROPS_W = 124f;
     private static final float COL_SCORE_W = 165f;
-
-    private static final LeaderboardEntry[] HARDCODED_ENTRIES = {
-            new LeaderboardEntry("Luka Novak", 18450, 14, RegionNames.TOKEN_FOX),
-            new LeaderboardEntry("Ana Kovac", 15900, 12, RegionNames.TOKEN_CAT_1),
-            new LeaderboardEntry("Marko Horvat", 13750, 11, RegionNames.TOKEN_CAT_2),
-            new LeaderboardEntry("Nina Zupan", 11600, 9, RegionNames.TOKEN_FOX),
-            new LeaderboardEntry("Jan Vidmar", 9850, 8, RegionNames.TOKEN_CAT_1),
-            new LeaderboardEntry("Maja Kralj", 8400, 7, RegionNames.TOKEN_CAT_2),
-            new LeaderboardEntry("Tilen Kos", 7150, 6, RegionNames.TOKEN_FOX),
-            new LeaderboardEntry("Sara Mlakar", 5900, 5, RegionNames.TOKEN_CAT_1),
-            new LeaderboardEntry("Rok Bizjak", 4650, 4, RegionNames.TOKEN_CAT_2),
-            new LeaderboardEntry("Eva Kranjc", 3400, 3, RegionNames.TOKEN_FOX)
-    };
 
     private final MonopoliGame game;
     private final AssetManager assetManager;
@@ -117,7 +108,9 @@ public class LeaderboardScreen extends ScreenAdapter {
     private Actor createUi() {
         Table rootTable = new Table();
         rootTable.setFillParent(true);
-        rootTable.pad(24f);
+        rootTable.pad(20f);
+
+        Array<LeaderboardEntry> entries = GameManager.INSTANCE.getLeaderboardEntries();
 
         // Screen header
         Table titleBar = new Table();
@@ -129,23 +122,27 @@ public class LeaderboardScreen extends ScreenAdapter {
         Label titleLabel = new Label("LEADERBOARD", skin, "title");
         titleLabel.setColor(GOLD_COLOR);
 
-        titleBar.add(bankIcon).size(42f).padRight(16f);
+        titleBar.add(bankIcon).size(40f).padRight(16f);
         titleBar.add(titleLabel);
-        titleBar.add(moneyIcon).size(66f, 36f).padLeft(16f);
+        titleBar.add(moneyIcon).size(64f, 34f).padLeft(16f).row();
+
+        Label countLabel = new Label("Top " + entries.size + " Players (saved in leaderboard.json)", skin);
+        countLabel.setColor(SUBTITLE_COLOR);
+        titleBar.add(countLabel).colspan(3).padTop(4f);
 
         // Leaderboard card container
         Table cardTable = new Table();
         cardTable.setBackground(skin.newDrawable("tooltip", PANEL_COLOR));
-        cardTable.pad(18f, 22f, 18f, 22f);
+        cardTable.pad(16f, 22f, 16f, 22f);
 
         // Fixed column header row
         Table headerRow = createHeaderRow();
 
-        // Scrollable rows table
+        // Scrollable rows table populated from JSON via GameManager
         Table rowsTable = new Table();
         rowsTable.top();
-        for (int i = 0; i < HARDCODED_ENTRIES.length; i++) {
-            rowsTable.add(createEntryRow(i + 1, HARDCODED_ENTRIES[i])).growX().row();
+        for (int i = 0; i < entries.size; i++) {
+            rowsTable.add(createEntryRow(i + 1, entries.get(i))).growX().row();
         }
 
         ScrollPane scrollPane = new ScrollPane(rowsTable, skin);
@@ -168,8 +165,8 @@ public class LeaderboardScreen extends ScreenAdapter {
             }
         });
 
-        rootTable.add(titleBar).padBottom(18f).row();
-        rootTable.add(cardTable).padBottom(22f).row();
+        rootTable.add(titleBar).padBottom(14f).row();
+        rootTable.add(cardTable).padBottom(18f).row();
         rootTable.add(backButton).width(240f).height(50f);
 
         rootTable.getColor().a = 0f;
@@ -258,19 +255,5 @@ public class LeaderboardScreen extends ScreenAdapter {
         }
         sb.append(" EUR");
         return sb.toString();
-    }
-
-    private static class LeaderboardEntry {
-        final String playerName;
-        final int netWorth;
-        final int propertiesOwned;
-        final String tokenRegion;
-
-        LeaderboardEntry(String playerName, int netWorth, int propertiesOwned, String tokenRegion) {
-            this.playerName = playerName;
-            this.netWorth = netWorth;
-            this.propertiesOwned = propertiesOwned;
-            this.tokenRegion = tokenRegion;
-        }
     }
 }

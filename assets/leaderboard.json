@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "playerName": "Luka Novak",
+      "netWorth": 18450,
+      "propertiesOwned": 14,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Ana Kovac",
+      "netWorth": 16900,
+      "propertiesOwned": 13,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Marko Horvat",
+      "netWorth": 15750,
+      "propertiesOwned": 12,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Nina Zupan",
+      "netWorth": 14600,
+      "propertiesOwned": 11,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Jan Vidmar",
+      "netWorth": 13850,
+      "propertiesOwned": 11,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Maja Kralj",
+      "netWorth": 12900,
+      "propertiesOwned": 10,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Tilen Kos",
+      "netWorth": 12150,
+      "propertiesOwned": 9,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Sara Mlakar",
+      "netWorth": 11400,
+      "propertiesOwned": 9,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Rok Bizjak",
+      "netWorth": 10750,
+      "propertiesOwned": 8,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Eva Kranjc",
+      "netWorth": 10100,
+      "propertiesOwned": 8,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Matic Golob",
+      "netWorth": 9450,
+      "propertiesOwned": 7,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Klara Rozman",
+      "netWorth": 8800,
+      "propertiesOwned": 7,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Nejc Turk",
+      "netWorth": 8250,
+      "propertiesOwned": 6,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Lara Vidic",
+      "netWorth": 7700,
+      "propertiesOwned": 6,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Zan Petek",
+      "netWorth": 7150,
+      "propertiesOwned": 6,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Tjasa Kolar",
+      "netWorth": 6600,
+      "propertiesOwned": 5,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "David Koren",
+      "netWorth": 6050,
+      "propertiesOwned": 5,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Nika Hribar",
+      "netWorth": 5500,
+      "propertiesOwned": 4,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Anze Oblak",
+      "netWorth": 4950,
+      "propertiesOwned": 4,
+      "tokenRegion": "fox"
+    },
+    {
+      "playerName": "Petra Zalar",
+      "netWorth": 4400,
+      "propertiesOwned": 3,
+      "tokenRegion": "cat1"
+    },
+    {
+      "playerName": "Timotej Knez",
+      "netWorth": 3850,
+      "propertiesOwned": 3,
+      "tokenRegion": "cat2"
+    },
+    {
+      "playerName": "Urska Sever",
+      "netWorth": 3200,
+      "propertiesOwned": 2,
+      "tokenRegion": "fox"
+    }
+  ]
+}

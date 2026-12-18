@@ -14,7 +14,14 @@ public class AssetPaths {
     // Zvoki
     public static final String SOUND_CARD_FLIP = "sounds/cardFlip.mp3";
     public static final String SOUND_STEP = "sounds/step.mp3";
+    public static final String SOUND_DICE_ROLL = "sounds/dice_roll.wav";
+    public static final String SOUND_CASH_WIN = "sounds/cash_win.wav";
+
+    // Glasba
     public static final String MUSIC_BACKGROUND = "music/background.mp3";
+    public static final String MUSIC_GAMEPLAY = "music/gameplay.mp3";
+
+    // Delci
     public static final String PARTICLE_COINS = "particles/coins.p";
 
     private AssetPaths() {

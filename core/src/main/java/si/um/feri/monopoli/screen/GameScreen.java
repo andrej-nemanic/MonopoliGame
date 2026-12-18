@@ -36,6 +36,11 @@ public class GameScreen extends ScreenAdapter {
     private static final Color PANEL_COLOR = new Color(0.06f, 0.16f, 0.12f, 0.94f);
     private static final Color GOLD_COLOR = new Color(0.98f, 0.86f, 0.36f, 1f);
     private static final Color TEXT_LIGHT = new Color(0.92f, 0.98f, 0.94f, 1f);
+    private static final Color ACCENT_GREEN = new Color(0.56f, 0.92f, 0.66f, 1f);
+
+    private static final int PROPERTY_COST = 200;
+    private static final int PROPERTY_VALUE = 350;
+    private static final int DOUBLES_BONUS = 200;
 
     private final MonopoliGame game;
     private final AssetManager assetManager;
@@ -48,7 +53,11 @@ public class GameScreen extends ScreenAdapter {
 
     private Image dieOneImage;
     private Image dieTwoImage;
+    private Label playerInfoLabel;
     private Label rollResultLabel;
+
+    private int currentBalance;
+    private int propertiesOwned;
 
     public GameScreen(MonopoliGame game) {
         this.game = game;
@@ -63,7 +72,13 @@ public class GameScreen extends ScreenAdapter {
         skin = assetManager.get(AssetDescriptors.UI_SKIN);
         gameplayAtlas = assetManager.get(AssetDescriptors.GAMEPLAY);
 
+        currentBalance = GameManager.INSTANCE.getStartingCash();
+        propertiesOwned = 0;
+
         hudStage.addActor(createUi());
+
+        // Switch to dedicated gameplay music track
+        game.playGameplayMusic();
         Gdx.input.setInputProcessor(hudStage);
     }
 
@@ -108,10 +123,9 @@ public class GameScreen extends ScreenAdapter {
         Image tokenIcon = new Image(gameplayAtlas.findRegion(GameManager.INSTANCE.getSelectedToken()));
         tokenIcon.setScaling(Scaling.fit);
 
-        Label playerInfoLabel = new Label(
-                "Players: " + GameManager.INSTANCE.getPlayerCount() + "   |   Balance: 1,500 EUR",
-                skin, "button");
+        playerInfoLabel = new Label("", skin, "button");
         playerInfoLabel.setColor(TEXT_LIGHT);
+        updateHudInfo();
 
         TextButton backButton = new TextButton("MENU", skin);
         backButton.addListener(new ClickListener() {
@@ -129,7 +143,7 @@ public class GameScreen extends ScreenAdapter {
         // Center preview board panel
         Table centerPanel = new Table();
         centerPanel.setBackground(skin.newDrawable("tooltip", PANEL_COLOR));
-        centerPanel.pad(28f, 44f, 28f, 44f);
+        centerPanel.pad(24f, 40f, 24f, 40f);
 
         Label titleLabel = new Label("MONOPOLI BOARD", skin, "title");
         titleLabel.setColor(GOLD_COLOR);
@@ -164,7 +178,7 @@ public class GameScreen extends ScreenAdapter {
         diceRow.add(dieOneImage).size(72f).padRight(24f);
         diceRow.add(dieTwoImage).size(72f);
 
-        rollResultLabel = new Label("Press ROLL DICE to test a move!", skin, "button");
+        rollResultLabel = new Label("Roll dice or buy a property to test gameplay audio!", skin, "button");
         rollResultLabel.setColor(TEXT_LIGHT);
 
         TextButton rollButton = new TextButton("ROLL DICE", skin);
@@ -175,13 +189,34 @@ public class GameScreen extends ScreenAdapter {
             }
         });
 
-        centerPanel.add(titleLabel).padBottom(18f).row();
-        centerPanel.add(cardsRow).padBottom(22f).row();
-        centerPanel.add(diceRow).padBottom(16f).row();
-        centerPanel.add(rollResultLabel).padBottom(18f).row();
-        centerPanel.add(rollButton).width(220f).height(50f);
+        TextButton buyButton = new TextButton("BUY STREET (-200)", skin);
+        buyButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                buySampleProperty();
+            }
+        });
 
-        rootTable.add(hudBar).growX().top().padBottom(24f).row();
+        TextButton saveScoreButton = new TextButton("SAVE SCORE", skin);
+        saveScoreButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                saveCurrentScore();
+            }
+        });
+
+        Table actionsRow = new Table();
+        actionsRow.add(rollButton).width(175f).height(48f).padRight(12f);
+        actionsRow.add(buyButton).width(220f).height(48f).padRight(12f);
+        actionsRow.add(saveScoreButton).width(175f).height(48f);
+
+        centerPanel.add(titleLabel).padBottom(16f).row();
+        centerPanel.add(cardsRow).padBottom(20f).row();
+        centerPanel.add(diceRow).padBottom(14f).row();
+        centerPanel.add(rollResultLabel).padBottom(18f).row();
+        centerPanel.add(actionsRow);
+
+        rootTable.add(hudBar).growX().top().padBottom(20f).row();
         rootTable.add(centerPanel).expand().center();
 
         rootTable.getColor().a = 0f;
@@ -200,16 +235,84 @@ public class GameScreen extends ScreenAdapter {
         animateDieBounce(dieOneImage, -360f);
         animateDieBounce(dieTwoImage, 360f);
 
-        game.playStepSound();
-
         int sum = val1 + val2;
         if (val1 == val2) {
-            rollResultLabel.setText("Rolled " + val1 + " + " + val2 + " = " + sum + " (DOUBLES!)");
+            currentBalance += DOUBLES_BONUS;
+            updateHudInfo();
+            game.playCashWinSound();
+            rollResultLabel.setText("Rolled " + val1 + " + " + val2 + " = " + sum + " (DOUBLES! +200 EUR)");
             rollResultLabel.setColor(GOLD_COLOR);
         } else {
+            game.playDiceRollSound();
             rollResultLabel.setText("Rolled " + val1 + " + " + val2 + " = " + sum);
             rollResultLabel.setColor(TEXT_LIGHT);
         }
+    }
+
+    private void buySampleProperty() {
+        if (currentBalance < PROPERTY_COST) {
+            game.playDiceRollSound();
+            rollResultLabel.setText("Not enough cash! Roll doubles to earn +200 EUR.");
+            rollResultLabel.setColor(GOLD_COLOR);
+            return;
+        }
+        currentBalance -= PROPERTY_COST;
+        propertiesOwned++;
+        updateHudInfo();
+        game.playCashWinSound();
+        rollResultLabel.setText("Bought street #" + propertiesOwned + "! Net worth: " + formatMoney(getNetWorth()));
+        rollResultLabel.setColor(ACCENT_GREEN);
+    }
+
+    private void saveCurrentScore() {
+        int netWorth = getNetWorth();
+        GameManager.INSTANCE.addLeaderboardEntry(
+                "Player (" + getTokenDisplayName() + ")",
+                netWorth,
+                propertiesOwned,
+                GameManager.INSTANCE.getSelectedToken()
+        );
+        game.playCashWinSound();
+        rollResultLabel.setText("Saved " + formatMoney(netWorth) + " to leaderboard.json!");
+        rollResultLabel.setColor(GOLD_COLOR);
+    }
+
+    private int getNetWorth() {
+        return currentBalance + propertiesOwned * PROPERTY_VALUE;
+    }
+
+    private void updateHudInfo() {
+        playerInfoLabel.setText(
+                "Players: " + GameManager.INSTANCE.getPlayerCount()
+                        + "   |   Cash: " + formatMoney(currentBalance)
+                        + "   |   Props: " + propertiesOwned
+        );
+    }
+
+    private String getTokenDisplayName() {
+        String token = GameManager.INSTANCE.getSelectedToken();
+        if (RegionNames.TOKEN_CAT_1.equals(token)) {
+            return "Nyan Cat";
+        }
+        if (RegionNames.TOKEN_CAT_2.equals(token)) {
+            return "Panther";
+        }
+        return "Fox";
+    }
+
+    private String formatMoney(int amount) {
+        String digits = String.valueOf(amount);
+        StringBuilder sb = new StringBuilder();
+        int len = digits.length();
+        for (int i = 0; i < len; i++) {
+            sb.append(digits.charAt(i));
+            int remaining = len - i - 1;
+            if (remaining > 0 && remaining % 3 == 0) {
+                sb.append(',');
+            }
+        }
+        sb.append(" EUR");
+        return sb.toString();
     }
 
     private void animateDieBounce(Image die, float spinDegrees) {

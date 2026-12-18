@@ -94,16 +94,16 @@ public class SettingsScreen extends ScreenAdapter {
     private Actor createUi() {
         Table rootTable = new Table();
         rootTable.setFillParent(true);
-        rootTable.pad(24f);
+        rootTable.pad(20f);
 
         Label titleLabel = new Label("SETTINGS", skin, "title");
         titleLabel.setColor(GOLD_COLOR);
 
         Table contentTable = new Table();
         contentTable.setBackground(skin.newDrawable("tooltip", PANEL_COLOR));
-        contentTable.pad(28f, 40f, 28f, 40f);
+        contentTable.pad(24f, 38f, 24f, 38f);
 
-        // --- Sound Effects ---
+        // --- Sound Effects (stored in Preferences) ---
         CheckBox soundCheckBox = new CheckBox(" Sound Effects", skin);
         soundCheckBox.setChecked(GameManager.INSTANCE.isSoundEnabled());
 
@@ -130,7 +130,7 @@ public class SettingsScreen extends ScreenAdapter {
             }
         });
 
-        // --- Background Music ---
+        // --- Background Music (stored in Preferences) ---
         CheckBox musicCheckBox = new CheckBox(" Background Music", skin);
         musicCheckBox.setChecked(GameManager.INSTANCE.isMusicEnabled());
 
@@ -159,7 +159,7 @@ public class SettingsScreen extends ScreenAdapter {
             }
         });
 
-        // --- Player Count ---
+        // --- Game Setting 1: Player Count ---
         Label playersLabel = new Label("Players:", skin, "button");
         playersLabel.setColor(TEXT_LIGHT);
 
@@ -167,8 +167,7 @@ public class SettingsScreen extends ScreenAdapter {
         final CheckBox players3 = new CheckBox(" 3", skin, "radio");
 
         ButtonGroup<CheckBox> playersGroup = new ButtonGroup<>(players2, players3);
-        int savedPlayers = GameManager.INSTANCE.getPlayerCount();
-        if (savedPlayers == 3) {
+        if (GameManager.INSTANCE.getPlayerCount() == 3) {
             players3.setChecked(true);
         } else {
             players2.setChecked(true);
@@ -193,7 +192,48 @@ public class SettingsScreen extends ScreenAdapter {
         playersRow.add(players2).padRight(28f);
         playersRow.add(players3);
 
-        // --- Preferred Token ---
+        // --- Game Setting 2: Starting Cash ---
+        Label cashLabel = new Label("Starting Cash:", skin, "button");
+        cashLabel.setColor(TEXT_LIGHT);
+
+        final CheckBox cash1000 = new CheckBox(" 1,000 EUR", skin, "radio");
+        final CheckBox cash1500 = new CheckBox(" 1,500 EUR", skin, "radio");
+        final CheckBox cash2000 = new CheckBox(" 2,000 EUR", skin, "radio");
+
+        ButtonGroup<CheckBox> cashGroup = new ButtonGroup<>(cash1000, cash1500, cash2000);
+        int savedCash = GameManager.INSTANCE.getStartingCash();
+        if (savedCash == 1000) {
+            cash1000.setChecked(true);
+        } else if (savedCash == 2000) {
+            cash2000.setChecked(true);
+        } else {
+            cash1500.setChecked(true);
+        }
+
+        ChangeListener cashListener = new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                CheckBox checked = cashGroup.getChecked();
+                if (checked == cash1000) {
+                    GameManager.INSTANCE.setStartingCash(1000);
+                } else if (checked == cash1500) {
+                    GameManager.INSTANCE.setStartingCash(1500);
+                } else if (checked == cash2000) {
+                    GameManager.INSTANCE.setStartingCash(2000);
+                }
+                game.playClickSound();
+            }
+        };
+        cash1000.addListener(cashListener);
+        cash1500.addListener(cashListener);
+        cash2000.addListener(cashListener);
+
+        Table cashRow = new Table();
+        cashRow.add(cash1000).padRight(18f);
+        cashRow.add(cash1500).padRight(18f);
+        cashRow.add(cash2000);
+
+        // --- Game Setting 3: Preferred Token ---
         Label tokenLabel = new Label("Your Token:", skin, "button");
         tokenLabel.setColor(TEXT_LIGHT);
 
@@ -243,16 +283,19 @@ public class SettingsScreen extends ScreenAdapter {
         }
 
         // Layout inside content panel
-        contentTable.add(soundCheckBox).left().padRight(24f).padBottom(18f);
-        contentTable.add(soundSlider).width(220f).padRight(14f).padBottom(18f);
-        contentTable.add(soundValueLabel).width(58f).right().padBottom(18f).row();
+        contentTable.add(soundCheckBox).left().padRight(24f).padBottom(16f);
+        contentTable.add(soundSlider).width(240f).padRight(14f).padBottom(16f);
+        contentTable.add(soundValueLabel).width(58f).right().padBottom(16f).row();
 
-        contentTable.add(musicCheckBox).left().padRight(24f).padBottom(26f);
-        contentTable.add(musicSlider).width(220f).padRight(14f).padBottom(26f);
-        contentTable.add(musicValueLabel).width(58f).right().padBottom(26f).row();
+        contentTable.add(musicCheckBox).left().padRight(24f).padBottom(24f);
+        contentTable.add(musicSlider).width(240f).padRight(14f).padBottom(24f);
+        contentTable.add(musicValueLabel).width(58f).right().padBottom(24f).row();
 
-        contentTable.add(playersLabel).left().padRight(24f).padBottom(22f);
-        contentTable.add(playersRow).colspan(2).left().padBottom(22f).row();
+        contentTable.add(playersLabel).left().padRight(24f).padBottom(18f);
+        contentTable.add(playersRow).colspan(2).left().padBottom(18f).row();
+
+        contentTable.add(cashLabel).left().padRight(24f).padBottom(18f);
+        contentTable.add(cashRow).colspan(2).left().padBottom(18f).row();
 
         contentTable.add(tokenLabel).left().padRight(24f);
         contentTable.add(tokensRow).colspan(2).left();
@@ -267,8 +310,8 @@ public class SettingsScreen extends ScreenAdapter {
             }
         });
 
-        rootTable.add(titleLabel).padBottom(24f).row();
-        rootTable.add(contentTable).padBottom(28f).row();
+        rootTable.add(titleLabel).padBottom(20f).row();
+        rootTable.add(contentTable).padBottom(24f).row();
         rootTable.add(backButton).width(240f).height(50f);
 
         rootTable.getColor().a = 0f;

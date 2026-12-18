@@ -55,7 +55,10 @@ public class IntroScreen extends ScreenAdapter {
         assetManager.load(AssetDescriptors.GAMEPLAY);
         assetManager.load(AssetDescriptors.SOUND_CARD_FLIP);
         assetManager.load(AssetDescriptors.SOUND_STEP);
+        assetManager.load(AssetDescriptors.SOUND_DICE_ROLL);
+        assetManager.load(AssetDescriptors.SOUND_CASH_WIN);
         assetManager.load(AssetDescriptors.MUSIC_BACKGROUND);
+        assetManager.load(AssetDescriptors.MUSIC_GAMEPLAY);
         assetManager.finishLoading();
 
         gameplayAtlas = assetManager.get(AssetDescriptors.GAMEPLAY);

@@ -59,7 +59,7 @@ public class MenuScreen extends ScreenAdapter {
         addDecorativeElements();
         stage.addActor(createUi());
 
-        game.updateBackgroundMusic();
+        game.playMenuMusic();
         Gdx.input.setInputProcessor(stage);
     }
 
